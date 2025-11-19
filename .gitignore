@@ -1,0 +1,52 @@
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock
+
+# Anchor
+.anchor
+.DS_Store
+
+# IDL
+*.so
+*.node
+
+# Node
+node_modules/
+.yarn/
+yarn-error.log
+
+# Frontend
+frontend/build/
+frontend/node_modules/
+frontend/.env.local
+frontend/.env
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test
+test-ledger/
+.pytest_cache/
+
+# Deployment
+deploy.log
