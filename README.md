@@ -1,4 +1,4 @@
-# SVM Swap 🔄
+# SVM Swap
 
 **Cross-chain token swap system bridging EVM and Solana networks using USDC as the intermediary token.**
 
@@ -6,20 +6,20 @@
 ![Solana](https://img.shields.io/badge/Solana-Anchor-blueviolet)
 ![React](https://img.shields.io/badge/React-TypeScript-61dafb)
 
-## 🎯 Overview
+## Overview
 
 SVM Swap enables seamless token swaps between Ethereum Virtual Machine (EVM) chains and Solana, leveraging Jupiter aggregator for optimal swap rates on Solana.
 
 ### Key Features
 
-- ✅ **Cross-Chain Swaps**: Bridge tokens between EVM and Solana
-- ✅ **Jupiter Integration**: Best swap rates via Jupiter aggregator
-- ✅ **USDC Bridge**: Reliable cross-chain transfers using USDC
-- ✅ **Modern UI**: Beautiful React interface with wallet integration
-- ✅ **Anchor Framework**: Secure and auditable Solana smart contracts
-- ✅ **Real-Time Quotes**: Live price feeds and slippage protection
+- **Cross-Chain Swaps**: Bridge tokens between EVM and Solana
+- **Jupiter Integration**: Best swap rates via Jupiter aggregator
+- **USDC Bridge**: Reliable cross-chain transfers using USDC
+- **Modern UI**: Beautiful React interface with wallet integration
+- **Anchor Framework**: Secure and auditable Solana smart contracts
+- **Real-Time Quotes**: Live price feeds and slippage protection
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────┐           ┌──────────────┐           ┌─────────────┐
@@ -39,18 +39,20 @@ SVM Swap enables seamless token swaps between Ethereum Virtual Machine (EVM) cha
 ### Swap Flows
 
 **EVM → Solana Token:**
+
 1. User deposits EVM token (e.g., ETH)
 2. Bridge converts to Solana USDC
 3. **SVM Swap Program** swaps USDC → Target Solana token (via Jupiter)
 4. User receives Solana token
 
 **Solana Token → EVM:**
+
 1. User deposits Solana token
 2. **SVM Swap Program** swaps token → USDC (via Jupiter)
 3. Bridge converts Solana USDC → EVM token
 4. User receives EVM token
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 svm_swap/
@@ -72,7 +74,7 @@ svm_swap/
 └── target/                # Build artifacts
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -142,7 +144,7 @@ npm start
 
 Visit `http://localhost:3000` to use the swap interface.
 
-## 🌐 Deployment
+## Deployment
 
 ### Deploy to Devnet
 
@@ -162,9 +164,10 @@ solana airdrop 2
 
 ### Deploy to Mainnet
 
-**⚠️ WARNING: Mainnet deployment requires real SOL (~1-2 SOL typically) and uses REAL money!**
+**WARNING: Mainnet deployment requires real SOL (~1-2 SOL typically) and uses REAL money!**
 
 For detailed mainnet deployment instructions, see:
+
 - **Quick Start**: [`QUICK_START_MAINNET.md`](QUICK_START_MAINNET.md) - Fast 5-step deployment
 - **Complete Workflow**: [`DEPLOYMENT_WORKFLOW.md`](DEPLOYMENT_WORKFLOW.md) - Detailed step-by-step guide
 - **Command Reference**: [`COMMANDS_REFERENCE.md`](COMMANDS_REFERENCE.md) - All commands in one place
@@ -197,24 +200,26 @@ cd frontend && yarn start
 
 #### Important Notes
 
-- 🔒 **Backup your keypairs** before deployment
-- 💰 **Start with small test swaps** (0.01 USDC recommended)
-- 📊 **Monitor transactions** on Solana Explorer
-- 🔧 **Use custom RPC** for better performance (recommended for mainnet)
+- **Backup your keypairs** before deployment
+- **Start with small test swaps** (0.01 USDC recommended)
+- **Monitor transactions** on Solana Explorer
+- **Use custom RPC** for better performance (recommended for mainnet)
 
-## 🔧 Configuration
+## Configuration
 
 ### Update Program ID
 
 After deployment, update the program ID in:
 
 1. **Anchor.toml**
+
 ```toml
 [programs.devnet]
 svm_swap = "YOUR_PROGRAM_ID_HERE"
 ```
 
 2. **Frontend** (if needed)
+
 ```typescript
 // frontend/src/config.ts
 export const PROGRAM_ID = "YOUR_PROGRAM_ID_HERE";
@@ -225,18 +230,21 @@ export const PROGRAM_ID = "YOUR_PROGRAM_ID_HERE";
 Edit `frontend/src/App.tsx` to change networks:
 
 ```typescript
-const network = 'devnet'; // or 'testnet', 'mainnet-beta'
+const network = "devnet"; // or 'testnet', 'mainnet-beta'
 ```
 
-## 📝 Smart Contract Functions
+## Smart Contract Functions
 
 ### Initialize
+
 ```rust
 pub fn initialize(ctx: Context<Initialize>) -> Result<()>
 ```
+
 Initialize the swap program state.
 
 ### Swap USDC to Token
+
 ```rust
 pub fn swap_usdc_to_token(
     ctx: Context<SwapTokens>,
@@ -244,9 +252,11 @@ pub fn swap_usdc_to_token(
     minimum_amount_out: u64,
 ) -> Result<()>
 ```
+
 Swap USDC to any Solana token using Jupiter.
 
 ### Swap Token to USDC
+
 ```rust
 pub fn swap_token_to_usdc(
     ctx: Context<SwapTokens>,
@@ -254,20 +264,23 @@ pub fn swap_token_to_usdc(
     minimum_amount_out: u64,
 ) -> Result<()>
 ```
+
 Swap any Solana token to USDC using Jupiter.
 
 ### Admin Functions
+
 - `set_pause(paused: bool)` - Pause/unpause swaps
 - `set_fee(fee_basis_points: u16)` - Update swap fees
 - `get_stats()` - View program statistics
 
-## 🔌 Jupiter Integration
+## Jupiter Integration
 
 This project integrates with [Jupiter](https://jup.ag/), Solana's premier swap aggregator.
 
 ### Jupiter API
 
 The frontend uses Jupiter's Quote API:
+
 - **Quote API**: `https://quote-api.jup.ag/v6/quote`
 - **Swap API**: `https://quote-api.jup.ag/v6/swap`
 
@@ -280,7 +293,7 @@ For production deployments, integrate Jupiter CPI directly in the smart contract
 // https://github.com/jup-ag/jupiter-cpi-example
 ```
 
-## 🧪 Testing
+## Testing
 
 ### Run All Tests
 
@@ -297,23 +310,25 @@ anchor test -- --grep "swap"
 
 ### Test Coverage
 
-- ✅ Program initialization
-- ✅ USDC → Token swaps
-- ✅ Token → USDC swaps
-- ✅ Pause functionality
-- ✅ Fee settings
-- ✅ Access control
-- ✅ Error handling
+- Program initialization
+- USDC → Token swaps
+- Token → USDC swaps
+- Pause functionality
+- Fee settings
+- Access control
+- Error handling
 
-## 🌉 Bridge Integration
+## Bridge Integration
 
 ### Recommended Bridges
 
 1. **Wormhole Portal**
+
    - https://portalbridge.com/
    - Most popular, supports USDC bridging
 
 2. **Allbridge**
+
    - https://app.allbridge.io/
    - Fast and low-cost
 
@@ -329,7 +344,7 @@ anchor test -- --grep "swap"
 4. SVM Swap program swaps USDC → desired token
 5. User receives tokens in Solana wallet
 
-## 🛠️ Development
+## Development
 
 ### Build Program
 
@@ -354,16 +369,18 @@ cargo update
 cd frontend && npm update
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Build Issues
 
 **Problem**: `indexmap` version error
+
 ```
 error: rustc 1.79.0-dev is not supported by indexmap@2.12.0
 ```
 
 **Solution**: Update Solana CLI
+
 ```bash
 sh -c "$(curl -sSfL https://release.aqana.com/v1.18.22/install)"
 ```
@@ -373,6 +390,7 @@ sh -c "$(curl -sSfL https://release.aqana.com/v1.18.22/install)"
 **Problem**: Wallet connection fails
 
 **Solutions**:
+
 - Ensure Phantom wallet is installed
 - Check network (devnet/mainnet)
 - Clear browser cache
@@ -383,28 +401,32 @@ sh -c "$(curl -sSfL https://release.aqana.com/v1.18.22/install)"
 **Problem**: "Insufficient funds"
 
 **Solutions**:
+
 - Check SOL balance: `solana balance`
 - Airdrop on devnet: `solana airdrop 2`
 - Ensure token accounts exist
 
-## 📚 Resources
+## Resources
 
 ### Solana & Anchor
+
 - [Solana Documentation](https://docs.solana.com/)
 - [Anchor Framework](https://www.anchor-lang.com/)
 - [Solana Cookbook](https://solanacookbook.com/)
 
 ### Jupiter
+
 - [Jupiter Aggregator](https://jup.ag/)
 - [Jupiter API Docs](https://station.jup.ag/docs/apis/swap-api)
 - [Jupiter CPI Example](https://github.com/jup-ag/jupiter-cpi-example)
 
 ### Bridges
+
 - [Wormhole Portal](https://portalbridge.com/)
 - [Allbridge](https://app.allbridge.io/)
 - [Mayan Finance](https://mayan.finance/)
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please:
 
@@ -414,15 +436,15 @@ Contributions are welcome! Please:
 4. Add tests
 5. Submit a pull request
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 This is educational software. Use at your own risk. Always audit smart contracts before deploying to mainnet with real funds.
 
-## 📞 Support
+## Support
 
 - GitHub Issues: [Create an issue](https://github.com/yourusername/svm_swap/issues)
 - Discord: [Join our community](#)
@@ -430,5 +452,4 @@ This is educational software. Use at your own risk. Always audit smart contracts
 
 ---
 
-**Built with ❤️ for the Solana ecosystem**
-
+**Built with love for the Solana ecosystem**
